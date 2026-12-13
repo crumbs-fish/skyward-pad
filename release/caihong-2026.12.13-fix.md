@@ -3,6 +3,9 @@
 was that recovery had no `ssgtzd`. That guess was wrong. Three things had to be
 fixed, and none of them was in the key chain:
 
+Tested on 一加平板 Pro (OPD2404) running **ColorOS 17.0.1.200** — build
+`CP2A.260605.016`, Android 17, security patch 2026-09-01.
+
 1. ColorOS's own sepolicy has no `allow kernel recovery:fd use`, so every read
    through a loop device fails with EIO and `keys::found()` dies before any key
    service starts — which is why `ssgtzd` was never there to begin with.
